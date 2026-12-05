@@ -21,11 +21,7 @@ export const Navbar = () => {
         <div className="flex items-center gap-3">
           {/* Logo/Icon */}
           <div className="w-8 h-8 rounded-lg flex items-center justify-center overflow-hidden">
-            <img
-              src="/SpendWise-Logo.png"
-              alt={branding.appName}
-              className="w-70 h-full object-contain"
-            />
+            <img src="/favicon.svg" alt={branding.appName} className="w-70 h-full object-contain" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-gray-900">{branding.appName}</h1>

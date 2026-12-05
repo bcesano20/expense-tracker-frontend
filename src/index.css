@@ -34,6 +34,13 @@
     box-sizing: border-box;
   }
 
+  /* Animates jumps to in-page anchors, unless the user asked the system for less motion */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     @apply bg-surface-secondary text-gray-900 antialiased;
     font-family:
