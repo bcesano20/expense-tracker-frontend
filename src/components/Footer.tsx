@@ -4,7 +4,7 @@ export const Footer = () => {
   const CURRENT_YEAR = new Date().getFullYear()
 
   return (
-    <footer className="bg-gray-700 text-gray-300 mt-16">
+    <footer className="bg-gray-700 text-gray-300">
       <div className="max-w-7xl mx-auto px-4 py-12">
         {/* Top Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
@@ -14,7 +14,7 @@ export const Footer = () => {
               {/* Logo/Icon */}
               <div className="w-8 h-8 rounded-lg flex items-center justify-center overflow-hidden">
                 <img
-                  src="/SpendWise-Logo.png"
+                  src="/favicon.svg"
                   alt={branding.appName}
                   className="w-70 h-full object-contain"
                 />
@@ -50,7 +50,7 @@ export const Footer = () => {
           <p>
             &copy; {CURRENT_YEAR} {branding.appName}. Todos los derechos reservados.
             <br />
-            Version 2.0.1
+            Version 2.0.3
           </p>
           <p> Desarrollado por Bruno Cesano</p>
         </div>
