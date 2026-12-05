@@ -7,6 +7,9 @@ import { AuthProvider } from './contexts/authProvider'
 import { accountService } from './services/accountService'
 import { Footer } from './components'
 
+const LandingPage = lazy(() =>
+  import('./pages/landingPage').then(m => ({ default: m.LandingPage }))
+)
 const LoginPage = lazy(() => import('./pages/loginPage').then(m => ({ default: m.LoginPage })))
 const RegisterPage = lazy(() =>
   import('./pages/registerPage').then(m => ({ default: m.RegisterPage }))
@@ -26,7 +29,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { state } = useAuth()
 
   if (!state.isAuthenticated) {
-    return <Navigate to={ROUTES.LOGIN} />
+    return <Navigate to={ROUTES.LANDING} />
   }
 
   return <>{children}</>
@@ -76,6 +79,10 @@ function AppContent() {
       >
         <Routes>
           <Route
+            path={ROUTES.LANDING}
+            element={state.isAuthenticated ? <Navigate to={ROUTES.ACCOUNTS} /> : <LandingPage />}
+          />
+          <Route
             path={ROUTES.LOGIN}
             element={state.isAuthenticated ? <Navigate to={ROUTES.ACCOUNTS} /> : <LoginPage />}
           />
@@ -115,7 +122,6 @@ function AppContent() {
               </ProtectedRoute>
             }
           />
-          <Route path={ROUTES.LANDING} element={<Navigate to={ROUTES.ACCOUNTS} />} />
         </Routes>
       </Suspense>
       <Footer />
